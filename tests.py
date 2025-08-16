@@ -1,4 +1,5 @@
 from functions.get_files_info import get_files_info
+from functions.get_file_content import get_file_content 
 
 def test():
     print("Result for current directory:")
@@ -25,6 +26,26 @@ def test():
     #output = get_files_info("calculator", "tests.py")
     #print(output)
     #print()
+
+    #output = get_file_content("calculator", "lorem.txt")
+    #print(output)
+    #print()
+
+    output = get_file_content("calculator", "main.py")
+    print(output)
+    print()
+
+    output = get_file_content("calculator", "pkg/calculator.py")
+    print(output)
+    print()
+    
+    output = get_file_content("calculator", "/bin/cat") 
+    print(output)
+    print()
+    
+    output = get_file_content("calculator", "pkg/does_not_exist.py")
+    print(output)
+    print()
 
 if __name__ == "__main__":
     test()
