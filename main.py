@@ -4,6 +4,9 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from prompts import system_prompt
+from call_function import available_functions
+
+from functions.get_files_info import schema_get_files_info
 
 def main():
     load_dotenv()
@@ -36,9 +39,17 @@ def main():
     response = client.models.generate_content(
         model=model, 
         contents=messages,
-        config=types.GenerateContentConfig(system_instruction=system_prompt),
+        config=types.GenerateContentConfig(
+            tools=[available_functions],
+            system_instruction=system_prompt,
+        ),
     )
-    print(response.text)
+    if not response.function_calls:
+        print(response.text)
+        return
+
+    for function_call_part in response.function_calls:
+        print(f"Calling function: {function_call_part.name}({function_call_part.args})")
 
     if verbose:
         print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
