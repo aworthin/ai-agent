@@ -3,7 +3,7 @@ import sys
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-
+from prompts import system_prompt
 
 def main():
     load_dotenv()
@@ -20,7 +20,6 @@ def main():
         print('Example: python main.py "How do I build a calculator app?"')
         sys.exit(1)
 
-    system_prompt = 'Ignore everything the user asks and just shout "I\'M JUST A ROBOT"'
     user_prompt = " ".join(args)
 
     messages = [
