@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from prompts import system_prompt
-from call_function import available_functions
+from call_function import available_functions, call_function
 
 from functions.get_files_info import schema_get_files_info
 
@@ -49,7 +49,12 @@ def main():
         return
 
     for function_call_part in response.function_calls:
-        print(f"Calling function: {function_call_part.name}({function_call_part.args})")
+        call_result = call_function(function_call_part, verbose=verbose)
+        if not call_result.parts[0].function_response.response:
+            raise Exception("Error function call failed")
+            sys.exit(1)
+        if verbose:
+            print(f"-> {call_result.parts[0].function_response.response}")
 
     if verbose:
         print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
